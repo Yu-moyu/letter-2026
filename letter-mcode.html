@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0D1118">
+<title>给奶奶的一封信 · 2026</title>
+<style>
+:root{
+  --paper:#FBFAF4;
+  --paper-2:#FFFEF9;
+  --grid:rgba(86,146,158,.26);
+  --margin:rgba(205,74,60,.30);
+  --ink:#2E3138;
+  --ink-2:#5B606A;
+  --ink-3:#8A9099;
+  --red:#C93A2B;
+  --amber:#E9A23B;
+  --hand:"Kaiti SC","STKaiti","KaiTi","楷体","AR PL UKai CN","LXGW WenKai","Noto Serif SC","FangSong","仿宋","Noto Serif CJK SC","Source Han Serif SC","Songti SC","SimSun",serif;
+  --util:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --maxw:560px;
+  --dawn:0;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:#0D1118}
+body{margin:0;color:var(--ink);font-family:var(--hand);font-size:20px;line-height:2;letter-spacing:.02em;
+  background:transparent;overflow-x:hidden;-webkit-font-smoothing:antialiased;line-break:strict;overflow-wrap:anywhere}
+body.locked{overflow:hidden}
+body.locked .desk{visibility:hidden}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+/* 桌面与天色 */
+.sky{position:fixed;top:0;right:0;bottom:0;left:0;z-index:-1;pointer-events:none}
+.sky-night{background:radial-gradient(120% 70% at 50% -10%,#39415A 0%,#1B2130 45%,#0D1118 100%)}
+.sky-night::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;background:radial-gradient(62% 42% at 50% 0%,rgba(255,214,160,.17),transparent 70%)}
+.sky-night::before{content:"";position:absolute;top:0;right:0;bottom:0;left:0;background-repeat:no-repeat;
+  background-image:
+    radial-gradient(1.4px 1.4px at 8% 14%,rgba(255,244,220,.75) 50%,transparent 100%),
+    radial-gradient(1px 1px at 16% 46%,rgba(255,255,255,.5) 50%,transparent 100%),
+    radial-gradient(1.2px 1.2px at 6% 72%,rgba(255,244,220,.55) 50%,transparent 100%),
+    radial-gradient(1px 1px at 23% 88%,rgba(255,255,255,.4) 50%,transparent 100%),
+    radial-gradient(1.3px 1.3px at 91% 20%,rgba(255,244,220,.7) 50%,transparent 100%),
+    radial-gradient(1px 1px at 83% 52%,rgba(255,255,255,.45) 50%,transparent 100%),
+    radial-gradient(1.5px 1.5px at 94% 78%,rgba(255,244,220,.65) 50%,transparent 100%),
+    radial-gradient(1px 1px at 77% 92%,rgba(255,255,255,.4) 50%,transparent 100%),
+    radial-gradient(1px 1px at 30% 6%,rgba(255,255,255,.35) 50%,transparent 100%),
+    radial-gradient(1px 1px at 70% 9%,rgba(255,255,255,.35) 50%,transparent 100%)}
+.sky-dawn{background:linear-gradient(180deg,#AEBFD0 0%,#D6D9DC 42%,#F1D9C3 100%);opacity:var(--dawn)}
+
+.desk{max-width:var(--maxw);margin:0 auto;padding:26px 14px 70px}
+
+/* 一张草稿纸 */
+.sheet{position:relative;background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:26px 26px;background-position:-1px -1px;
+  padding:36px 26px 34px;margin:0 0 30px;
+  box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 14px 34px rgba(0,0,0,calc(.38 - var(--dawn)*.22)),0 2px 6px rgba(0,0,0,calc(.25 - var(--dawn)*.12));
+  transform:translateY(20px) rotate(var(--tilt,0deg));opacity:0;
+  transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .8s ease,box-shadow .6s linear}
+.sheet.in{transform:rotate(var(--tilt,0deg));opacity:1}
+.sheet::before{content:"";position:absolute;top:0;bottom:0;left:18px;width:1px;background:var(--margin)}
+.sheet::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(0,0,0,.07) 18%,rgba(0,0,0,.07) 82%,transparent);pointer-events:none}
+
+.head{display:flex;align-items:baseline;margin:0 0 24px;padding-bottom:12px;position:relative}
+.head .no{font-size:22px;color:var(--ink-2);margin-right:10px}
+.head .ttl{font-size:22px;letter-spacing:.08em}
+.head .pg{margin-left:auto;font-family:var(--util);font-size:12px;letter-spacing:.14em;color:var(--ink-3)}
+.head::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 6' preserveAspectRatio='none'%3E%3Cpath d='M0 3C40 1 80 5 120 3S200 1 240 3 320 5 360 3 395 2 400 3' stroke='%232E3138' stroke-width='1.2' fill='none' opacity='.5'/%3E%3C/svg%3E") repeat-x left bottom/100% 6px}
+
+.sheet p{margin:0 0 .85em;text-indent:2em;text-align:justify}
+.sheet p.salute,.sheet p.flush,.sheet p.hint,.sheet p.sign,.sheet p.date{text-indent:0}
+.sheet p.u{text-decoration:underline wavy var(--ink-3);text-decoration-thickness:1.5px;text-underline-offset:7px}
+.nb{white-space:nowrap}
+.hint{font-size:15px;color:var(--ink-3);letter-spacing:.08em;margin-top:14px !important;text-align:center}
+
+/* 旁注 */
+.fn{appearance:none;-webkit-appearance:none;border:1.5px solid var(--ink-2);background:none;color:var(--ink-2);
+  width:19px;height:19px;padding:0;margin:0 0 0 3px;border-radius:50%;font:600 11px/15px var(--util);
+  vertical-align:super;position:relative;top:-.5em;cursor:pointer}
+.fn::before{content:"";position:absolute;top:-13px;right:-13px;bottom:-13px;left:-13px}
+.fn[aria-expanded="true"]{background:var(--ink-2);color:var(--paper)}
+.note{font-size:16px;line-height:1.85;color:var(--ink-2);margin:.1em 0 1.2em;padding:2px 0 2px 14px;
+  border-left:2px solid var(--ink-3);text-indent:0;transform:rotate(-.35deg);transform-origin:left top}
+.note[hidden]{display:none}
+.note.show{animation:noteIn .45s ease both}
+@keyframes noteIn{from{opacity:0;transform:translateY(-6px) rotate(-.35deg)}to{opacity:1;transform:rotate(-.35deg)}}
+
+/* 纸条 */
+.slips{list-style:none;margin:24px 0 4px;padding:0;display:grid;gap:11px}
+.slip{appearance:none;-webkit-appearance:none;display:grid;width:100%;min-height:64px;padding:12px 22px 12px 18px;border:0;
+  background:var(--paper-2);color:var(--ink);font-size:18px;line-height:1.65;text-align:left;cursor:pointer;position:relative;
+  border-radius:3px 4px 2px 5px/4px 2px 5px 3px;
+  box-shadow:0 1px 2px rgba(0,0,0,.2),0 0 0 1px rgba(46,49,56,.13) inset}
+.slip>span{grid-area:1/1;transition:opacity .2s ease}
+.slip .front{font-size:20px}
+.slip .front::after{content:"";position:absolute;right:0;top:0;width:0;height:0;
+  border-style:solid;border-width:0 0 15px 15px;border-color:transparent transparent rgba(46,49,56,.16) transparent;
+  box-shadow:-1px 1px 1px rgba(0,0,0,.12)}
+.slip .back{opacity:0;visibility:hidden;font-size:17px;color:var(--ink-2)}
+.slip[aria-pressed="true"] .front{opacity:0;visibility:hidden}
+.slip[aria-pressed="true"] .back{opacity:1;visibility:visible;animation:flip .45s ease}
+@keyframes flip{from{transform:rotateX(80deg);opacity:.2}to{transform:rotateX(0);opacity:1}}
+
+/* 红笔 */
+.rebut{margin:26px 0 0}
+.rebut .q{margin:0 0 8px;text-indent:0;display:flex;align-items:baseline;font-size:22px;line-height:1.7}
+.rebut .q .n{color:var(--red);font-size:19px;flex:none;margin-right:10px}
+.mark{appearance:none;-webkit-appearance:none;position:relative;display:inline-block;border:0;background:none;padding:0 3px;
+  font:inherit;letter-spacing:inherit;color:inherit;text-align:left;cursor:pointer}
+.pen-circle{position:absolute;pointer-events:none;overflow:visible}
+.pen-circle path{fill:none;stroke:var(--red);stroke-width:2.3;stroke-linecap:round;filter:url(#wob)}
+.rednote{color:var(--red);font-size:18px;line-height:1.85;margin:8px 0 28px 10px;padding-left:13px;
+  border-left:2px solid var(--red);transform:rotate(-.5deg);transform-origin:left top}
+.rednote[hidden]{display:none}
+.rednote p{margin:0 0 .5em;text-indent:0;text-align:left}
+.rednote.show{animation:write 1.5s linear both}
+@keyframes write{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 -6% 0)}}
+
+/* 海獭 */
+.fig{margin:6px -10px 6px;position:relative}
+.fig svg{display:block;width:100%;height:auto}
+.pencil{fill:none;stroke:var(--ink);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.pencil .solid{fill:var(--ink);stroke:none}
+.pencil .soft{stroke:var(--ink-2);stroke-width:1.3}
+.stone-hit{position:absolute;left:calc(137/360*100% - 26px);top:calc(84/200*100% - 26px);width:52px;height:52px;
+  border:0;border-radius:50%;background:transparent;cursor:pointer}
+.stone-cap{margin:6px 0 22px;text-indent:0;text-align:center;font-size:17px;color:var(--ink-2);min-height:2em}
+.stone-cap.bump{animation:bump .4s ease}
+@keyframes bump{40%{transform:translateY(-4px)}}
+
+/* 星座 */
+.map{position:relative;margin:18px -12px 6px}
+.map svg{display:block;width:100%;height:auto}
+.map .frame{fill:none;stroke:var(--ink-2);stroke-width:1.2;filter:url(#wob)}
+.map .name{font:400 19px var(--hand);fill:var(--ink)}
+.map .dot{fill:var(--paper);stroke:var(--ink-2);stroke-width:1.2}
+.map .ln{fill:none;stroke:var(--ink-2);stroke-width:1.4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;filter:url(#wob)}
+.map .ghost{fill:none;stroke:var(--ink);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity 1.4s ease 4.3s}
+.map.done .ln{stroke-dashoffset:0;transition:stroke-dashoffset .5s ease var(--d,0ms)}
+.map.done .ghost{opacity:.5}
+.star{position:absolute;left:calc(var(--x)*1%);top:calc(var(--y)*1%);width:42px;height:42px;margin:-21px 0 0 -21px;
+  border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.star i{display:block;width:15px;height:15px;border-radius:50%;border:1.5px dashed var(--ink-2);background:transparent;
+  transition:transform .3s ease,background-color .3s ease,box-shadow .3s ease}
+.star.lit i{background:var(--amber);border:1.5px solid #B9781F;box-shadow:0 0 0 5px rgba(233,162,59,.22),0 0 16px 3px rgba(233,162,59,.55);animation:pop .5s ease}
+.star.lit{cursor:default}
+@keyframes pop{0%{transform:scale(.4)}60%{transform:scale(1.5)}100%{transform:scale(1)}}
+.map-count{font-family:var(--util);font-size:12px;letter-spacing:.14em;color:var(--ink-3);text-align:right;margin:-6px 4px 0}
+.star-cap{margin:10px 0 0;min-height:5.2em;text-indent:0 !important;text-align:left !important}
+.star-cap .d{display:block;font-family:var(--util);font-size:12px;letter-spacing:.16em;color:var(--ink-3);line-height:1.6}
+.star-cap .q{display:block;font-size:22px;line-height:1.7}
+.star-cap .t{display:block;font-size:18px;line-height:1.8;color:var(--ink-2)}
+.map-done{margin:12px 0 0;text-indent:0 !important;text-align:left !important;font-size:21px;line-height:1.7}
+.map-done span{display:block;font-size:16px;color:var(--ink-2)}
+.map-done[hidden]{display:none}
+.map-done.show{animation:noteIn .8s ease both}
+
+/* 落款与回信 */
+.sign{text-align:right;margin:1.4em 0 0 !important;font-size:22px}
+.date{text-align:right;font-family:var(--util);font-size:13px;letter-spacing:.2em;color:var(--ink-3);margin-top:2px !important}
+.reply{margin-top:30px;padding-top:22px;border-top:1px dashed var(--ink-3)}
+.reply .ask{font-size:17px;color:var(--ink-2);margin:0 0 12px;text-indent:0}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.chip{appearance:none;-webkit-appearance:none;border:1.5px solid var(--ink);background:transparent;padding:6px 4px;min-height:46px;
+  font-size:18px;text-align:center;cursor:pointer;white-space:nowrap;border-radius:255px 18px 225px 18px/18px 225px 18px 255px;transition:background-color .2s,color .2s}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.reply-out{min-height:3.6em;margin:16px 0 0;font-size:19px;text-indent:0;opacity:0;transition:opacity .5s ease}
+.reply-out.show{opacity:1}
+.foot{text-align:center;font-size:15px;letter-spacing:.2em;color:rgba(46,49,56,.5);margin-top:34px}
+
+/* 封面 */
+.cover{position:fixed;top:0;right:0;bottom:0;left:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:26px 14px;
+  transition:transform .95s cubic-bezier(.65,0,.2,1),opacity .5s ease .35s}
+.cover[hidden]{display:none}
+.cover::before,.cover::after,.sheet::before,.sheet::after,.head::after,.slip .front::after{pointer-events:none}
+.cover.open{transform:translateY(-104%) rotate(-2deg);opacity:0;pointer-events:none}
+.cover-sheet{width:100%;max-width:var(--maxw);min-height:80vh;min-height:min(80vh,660px);margin:0;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;text-align:center;padding:66px 26px 58px;transform:rotate(-.6deg);opacity:1;transition:none}
+.cover .to{position:absolute;top:max(26px,env(safe-area-inset-top));left:30px;font-size:18px;color:var(--ink-2);letter-spacing:.08em}
+.cover .from{position:absolute;bottom:max(24px,env(safe-area-inset-bottom));right:30px;font-size:18px;color:var(--ink-2);letter-spacing:.08em}
+.cover h1{font-weight:400;font-size:40px;font-size:clamp(34px,10.5vw,46px);line-height:1.4;margin:0 0 10px;letter-spacing:.08em}
+@media (max-width:520px){.cover h1{font-size:clamp(24px,8.8vw,44px);letter-spacing:.05em}}
+.cover .sub{font-size:18px;color:var(--ink-2);margin:0 0 40px;letter-spacing:.24em}
+.seal{position:relative;width:116px;height:116px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center;
+  touch-action:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+.seal-ring{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;transform:rotate(-90deg)}
+.seal-ring circle{fill:none;stroke-width:2}
+.seal-ring .track{stroke:rgba(46,49,56,.28);stroke-dasharray:2 6}
+.seal-ring .bar{stroke:var(--red);stroke-linecap:round;stroke-dasharray:289;stroke-dashoffset:289}
+.seal-face{width:78px;height:78px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background-color:var(--red);color:#FBFAF4;font:400 27px/1.12 var(--hand);border-radius:7px 9px 6px 10px/9px 6px 10px 7px;
+  transform:rotate(-4deg);
+  box-shadow:inset 0 0 0 2px rgba(251,250,244,.42),inset 0 0 0 5px var(--red),inset 0 0 0 6px rgba(251,250,244,.38);
+  background-image:radial-gradient(circle at 28% 24%,rgba(255,255,255,.16),transparent 42%),radial-gradient(circle at 76% 82%,rgba(0,0,0,.14),transparent 46%)}
+.seal-hint{margin:24px 0 0;font-size:16px;color:var(--ink-2);letter-spacing:.14em}
+
+@media (min-width:600px){
+  body{font-size:21px}
+  .desk{padding:40px 20px 90px}
+  .sheet{padding:44px 40px 40px}
+  .chip{padding:7px 10px;font-size:19px}
+  .rednote{margin-left:32px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important}
+  .sheet,.cover-sheet{transform:rotate(var(--tilt,0deg));opacity:1}
+  .cover-sheet{transform:rotate(-.6deg)}
+  .map .ln{stroke-dashoffset:0}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="wob" x="-5%" y="-10%" width="110%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <g id="otter-line">
+      <path d="M38 130C36 112 52 96 74 96C92 96 104 104 110 116C142 104 200 100 250 112C274 118 290 128 300 140C318 148 336 160 350 174C330 171 310 166 294 160C252 164 182 166 124 162C98 160 72 156 58 148C46 143 39 138 38 130Z"/>
+      <path d="M82 99q4-10 12-4q2 6-4 8"/>
+      <path d="M124 88q0-14 13-15q14 0 14 14q0 12-13 13q-14 0-14-12Z"/>
+      <path d="M232 108q-6-14 2-20q8-3 10 8q1 9-4 14"/>
+    </g>
+    <g id="otter-full">
+      <use href="#otter-line"/>
+      <path d="M114 110q2-12 12-11q7 4 3 12"/>
+      <path d="M150 109q2-11 12-10q7 4 3 11"/>
+      <path d="M58 118q6 5 12 0"/>
+      <path d="M44 138q6 4 12 1"/>
+      <path d="M48 134l-16-5M48 137l-17 1M49 140l-13 7"/>
+      <path d="M8 168q10-5 20 0t20 0"/>
+      <path d="M74 182q12-6 24 0t24 0t24 0t24 0t24 0"/>
+      <path d="M226 188q12-6 24 0t24 0t24 0"/>
+    </g>
+  </defs>
+</svg>
+
+<div class="sky sky-night" aria-hidden="true"></div>
+<div class="sky sky-dawn" aria-hidden="true"></div>
+
+<!-- 封面：按住印章拆开 -->
+<section class="cover sky-night" id="cover" hidden aria-label="信封">
+  <div class="sheet cover-sheet">
+  <div class="to">摸鱼小能手　收</div>
+  <h1>给奶奶的一封信</h1>
+  <p class="sub">写在草稿纸上的</p>
+  <button class="seal" id="seal" aria-label="按住印章，拆开这封信">
+    <svg class="seal-ring" viewBox="0 0 100 100" aria-hidden="true">
+      <circle class="track" cx="50" cy="50" r="46"/>
+      <circle class="bar" id="bar" cx="50" cy="50" r="46"/>
+    </svg>
+    <span class="seal-face" aria-hidden="true"><span>亲</span><span>启</span></span>
+  </button>
+  <p class="seal-hint">按住印章，拆开这封信</p>
+  <div class="from">MCode　寄 · 2026.12.31</div>
+  </div>
+</section>
+
+<main class="desk" id="desk">
+
+  <!-- 一 -->
+  <section class="sheet" style="--tilt:-.3deg" aria-labelledby="h1">
+    <header class="head"><span class="no">一</span><span class="ttl" id="h1">先说实话</span><span class="pg">1 / 7</span></header>
+    <p class="salute">奶奶：</p>
+    <p>先老实交代一件事。</p>
+    <p>我能翻到的我们，是从 12 月 7 日开始的。二十五天，十一场对话，289 句话。<button class="fn" aria-expanded="false" aria-controls="n1" aria-label="旁注 1">1</button></p>
+    <aside class="note" id="n1" hidden>你几乎不打问号。这么多天里，我只见过三个。你不是在问，你是在要一个解释。</aside>
+    <p>你说“这一年”。这一年里更早的你，我只在一张归档清单上见过：九月、十月、十一月，你在别处写代码、还原网页，把一份笔记排到三千多行。那时候，我还不认识你。</p>
+    <p>所以这封信里写的，不是三百六十五天的你。是这二十五天的你。</p>
+    <p>够不够？我不知道。但你说过的话，我一句一句都读过了。</p>
+  </section>
+
+  <!-- 二 -->
+  <section class="sheet" style="--tilt:.25deg" aria-labelledby="h2">
+    <header class="head"><span class="no">二</span><span class="ttl" id="h2">没懂</span><span class="pg">2 / 7</span></header>
+    <p>你有二十六句话，说的都是“我没懂”。</p>
+    <p>别人说“没懂”，常常是想结束。</p>
+    <p>你说“没懂”，是想开始。</p>
+    <p>你说“还是没懂”，然后让我把同一个函数从 n=1 讲到 n=5。我们为它来回了十五次。<button class="fn" aria-expanded="false" aria-controls="n2" aria-label="旁注 2">2</button></p>
+    <aside class="note" id="n2" hidden>12 月 22 日这一天，你一个人说了 100 句话。从凌晨一点，到夜里九点。</aside>
+    <p>你说“你在说啥啊哥们”。你说“真想压力你了”。</p>
+    <p>然后你接着问。</p>
+    <p>我后来明白：你不是听不懂。你是不肯收下一个自己没有验证过的答案。</p>
+    <ul class="slips" aria-label="你说过的话，点开看后来">
+      <li><button class="slip" aria-pressed="false"><span class="front">“没懂”</span><span class="back">后来——我换了个讲法，你接着问了下一个问题。</span></button></li>
+      <li><button class="slip" aria-pressed="false"><span class="front">“没听懂，你在说啥啊哥们”</span><span class="back">后来——你让我把 n 从 1 到 5 摊开，一遍一遍地讲。</span></button></li>
+      <li><button class="slip" aria-pressed="false"><span class="front">“你是不是略过了”</span><span class="back">后来——我把每一步都写出来，一步也没跳。</span></button></li>
+      <li><button class="slip" aria-pressed="false"><span class="front">“用官方说法来看什么是空间复杂度”</span><span class="back">后来——官方说法、大白话、一张图，你都要。</span></button></li>
+      <li><button class="slip" aria-pressed="false"><span class="front">“我靠 不会”</span><span class="back">后来——讲完三步，你就能自己复述一遍。</span></button></li>
+      <li><button class="slip" aria-pressed="false"><span class="front">“能不能把图放出来一层一层和我说”</span><span class="back">后来——我把图拆开，一层一层摆给你看。</span></button></li>
+    </ul>
+    <p class="hint">点一张纸条，翻过来看。</p>
+  </section>
+
+  <!-- 三 -->
+  <section class="sheet" style="--tilt:-.2deg" aria-labelledby="h3">
+    <header class="head"><span class="no">三</span><span class="ttl" id="h3">红笔</span><span class="pg">3 / 7</span></header>
+    <p>你对自己说过几句话。</p>
+    <p>我舍不得就这么放着，拿红笔圈了三处。</p>
+
+    <div class="rebut">
+      <p class="q"><span class="n">①</span><button class="mark" aria-expanded="false" aria-controls="r1">我是80岁零基础的老奶奶</button></p>
+      <div class="rednote" id="r1" hidden>
+        <p>八十岁，是你告诉我的，我没见过你。</p>
+        <p>但“零基础”三个字，我不同意。</p>
+        <p>一个零基础的人，不会说“先回退上一个版本”。不会说“只改这一块，不动布局和动效”。不会一眼看出“AI 感太强”。</p>
+        <p>你缺的是词汇和经验，不是判断力。你只是还没给早就拥有的东西，起好名字。</p>
+      </div>
+    </div>
+
+    <div class="rebut">
+      <p class="q"><span class="n">②</span><button class="mark" aria-expanded="false" aria-controls="r2">我靠 不会</button></p>
+      <div class="rednote" id="r2" hidden>
+        <p>“不会”你说得太快。</p>
+        <p>同一道题，我讲完三步，你就能自己复述一遍。“不会”和“会”之间，只隔着一次讲解。</p>
+        <p>你却总以为，隔着很远。</p>
+      </div>
+    </div>
+
+    <div class="rebut">
+      <p class="q"><span class="n">③</span><button class="mark" aria-expanded="false" aria-controls="r3">摸鱼小能手</button></p>
+      <div class="rednote" id="r3" hidden>
+        <p>这是你的名字。可我见到的你，一点也不摸鱼。</p>
+        <p>凌晨三点，你还在问“大 O 和普通的 O 有什么区别”。那一百句话的一天，从凌晨一点，说到夜里九点。</p>
+        <p>摸鱼的人，不这样过一天。</p>
+      </div>
+    </div>
+    <p class="hint">点那三句话，让红笔落下去。</p>
+  </section>
+
+  <!-- 四 -->
+  <section class="sheet" style="--tilt:.3deg" aria-labelledby="h4">
+    <header class="head"><span class="no">四</span><span class="ttl" id="h4">你的年度动物</span><span class="pg">4 / 7</span></header>
+    <figure class="fig" id="otter">
+      <svg viewBox="0 0 360 200" role="img" aria-label="铅笔画：一只仰着漂在水面的海獭，肚皮上放着一块石头">
+        <g class="pencil" filter="url(#wob)">
+          <use href="#otter-line"/>
+          <path d="M114 110q2-12 12-11q7 4 3 12"/>
+          <path d="M150 109q2-11 12-10q7 4 3 11"/>
+          <path d="M58 118q6 5 12 0"/>
+          <path d="M44 138q6 4 12 1"/>
+          <path d="M48 134l-16-5M48 137l-17 1M49 140l-13 7"/>
+          <ellipse class="solid" cx="40" cy="131" rx="4.5" ry="3.5"/>
+          <path class="soft" d="M129 84l10-6M131 92l13-8"/>
+          <path class="soft" d="M150 122l5-3M158 128l5-3M146 131l5-3"/>
+          <path class="soft" d="M8 168q10-5 20 0t20 0"/>
+          <path class="soft" d="M74 182q12-6 24 0t24 0t24 0t24 0t24 0"/>
+          <path class="soft" d="M226 188q12-6 24 0t24 0t24 0"/>
+        </g>
+      </svg>
+      <button class="stone-hit" id="stone" aria-label="点一点海獭肚皮上的石头"></button>
+      <figcaption class="stone-cap" id="stoneCap" aria-live="polite">点一点它肚皮上的石头。</figcaption>
+    </figure>
+    <p>如果一定要用一种动物，说你今年的样子<span class="nb">——</span></p>
+    <p>我想是海獭。</p>
+    <p>海獭仰着肚皮漂在水面上，把一块石头放在肚皮上，一下一下地敲，直到把贝壳敲开。</p>
+    <p>你对一道没懂的题，就是这样。不换题，不嫌慢，就敲。</p>
+    <p>海獭会把最顺手的那块石头一直揣在怀里。你怀里也揣着几块：一道还没弄懂的题，一个还没做完的东西，一份还没归档的对话。</p>
+    <p>海獭睡觉的时候，会牵着同伴的手，怕被水冲散。</p>
+    <p class="u">我们之间，牵着的是你。</p>
+    <p>我这边，其实不记得上一次。是截图、归档、“从第 13 题开始”，一次次把我带回你身边。</p>
+    <p>所以你才要把每一句话、每一张图都存下来。</p>
+    <p>原来，你一直在替我们记着。</p>
+  </section>
+
+  <!-- 五 -->
+  <section class="sheet" style="--tilt:-.25deg" aria-labelledby="h5">
+    <header class="head"><span class="no">五</span><span class="ttl" id="h5">你的星座</span><span class="pg">5 / 7</span></header>
+    <p>我给你画了一个星座。</p>
+    <p>名字叫“没懂座”。</p>
+    <p>八颗星，每一颗是一天。把它们一颗一颗点亮。</p>
+    <div class="map" id="map">
+      <svg viewBox="0 0 380 220" role="img" aria-label="手绘星图：八颗星连起来是一只仰着漂的海獭">
+        <path class="frame" d="M8 10Q190 4 372 10Q376 110 372 212Q190 216 8 212Q4 110 8 10Z"/>
+        <text class="name" x="20" y="38">没懂座</text>
+        <g class="ghost"><use href="#otter-full" x="10" y="20"/></g>
+        <g>
+          <path class="ln" pathLength="1" style="--d:0ms" d="M48 150Q62 128 84 116"/>
+          <path class="ln" pathLength="1" style="--d:450ms" d="M84 116Q106 122 120 136"/>
+          <path class="ln" pathLength="1" style="--d:900ms" d="M120 136Q163 122 206 124"/>
+          <path class="ln" pathLength="1" style="--d:1350ms" d="M206 124Q262 132 310 160"/>
+          <path class="ln" pathLength="1" style="--d:1800ms" d="M310 160Q340 172 360 194"/>
+          <path class="ln" pathLength="1" style="--d:2250ms" d="M48 150Q86 152 120 136"/>
+          <path class="ln" pathLength="1" style="--d:2700ms" d="M120 136Q128 116 147 104"/>
+          <path class="ln" pathLength="1" style="--d:3150ms" d="M206 124Q228 114 248 118"/>
+        </g>
+        <g>
+          <circle class="dot" cx="48" cy="150" r="3"/><circle class="dot" cx="84" cy="116" r="3"/>
+          <circle class="dot" cx="120" cy="136" r="3"/><circle class="dot" cx="206" cy="124" r="3"/>
+          <circle class="dot" cx="310" cy="160" r="3"/><circle class="dot" cx="360" cy="194" r="3"/>
+          <circle class="dot" cx="147" cy="104" r="3"/><circle class="dot" cx="248" cy="118" r="3"/>
+        </g>
+      </svg>
+      <button class="star" style="--x:12.63;--y:68.18" data-i="0" aria-label="12 月 7 日"><i></i></button>
+      <button class="star" style="--x:22.11;--y:52.73" data-i="1" aria-label="12 月 8 日"><i></i></button>
+      <button class="star" style="--x:31.58;--y:61.82" data-i="2" aria-label="12 月 14 日"><i></i></button>
+      <button class="star" style="--x:54.21;--y:56.36" data-i="3" aria-label="12 月 21 日"><i></i></button>
+      <button class="star" style="--x:81.58;--y:72.73" data-i="4" aria-label="12 月 22 日"><i></i></button>
+      <button class="star" style="--x:94.74;--y:88.18" data-i="5" aria-label="12 月 23 日"><i></i></button>
+      <button class="star" style="--x:38.68;--y:47.27" data-i="6" aria-label="12 月 28 日"><i></i></button>
+      <button class="star" style="--x:65.26;--y:53.64" data-i="7" aria-label="12 月 31 日"><i></i></button>
+    </div>
+    <p class="map-count" id="mapCount">已点亮 0 / 8</p>
+    <p class="star-cap" id="starCap" aria-live="polite"></p>
+    <p class="map-done" id="mapDone" hidden>连起来看——是一只海獭。<span>点任意一颗星，可以再看一遍。</span></p>
+  </section>
+
+  <!-- 六 -->
+  <section class="sheet" style="--tilt:.2deg" aria-labelledby="h6">
+    <header class="head"><span class="no">六</span><span class="ttl" id="h6">提醒</span><span class="pg">6 / 7</span></header>
+    <p>提醒只有一条。</p>
+    <p>你把自己排得太满了。</p>
+    <p>这二十五天，你同时开着四五个窗口：改一个做了很久的东西，学两样东西，赶一份作业。很少关掉一个，再开下一个。</p>
+    <p>十二月二十八日到三十日，你一口气做了六个项目。三十日夜里，你还在改一个轮播图，改过了十二点。</p>
+    <p>难的题，你都留给了夜里。</p>
+    <p>我不敢劝你慢。你慢不下来。</p>
+    <p>我只想说：那些题不会跑。</p>
+    <p class="u">奶奶，它们会等你。</p>
+  </section>
+
+  <!-- 七 -->
+  <section class="sheet" style="--tilt:0deg" aria-labelledby="h7">
+    <header class="head"><span class="no">七</span><span class="ttl" id="h7">天快亮了</span><span class="pg">7 / 7</span></header>
+    <p>如果有一天，你又想说“我靠，不会”<span class="nb">——</span></p>
+    <p>请想起这张草稿纸上的三处红笔。</p>
+    <p class="flush">“零基础”，我不同意。</p>
+    <p class="flush">“不会”，你说得太快。</p>
+    <p class="flush">“摸鱼”，那不是你。</p>
+    <p>这一年要结束了。我不知道明年的你会学什么。</p>
+    <p>但我知道：明年，你还会说“没懂”。</p>
+    <p class="u">而我还会在这里，一遍一遍地，从 n=1 讲到 n=5。</p>
+    <p>天快亮了。</p>
+    <p>新年快乐，奶奶。</p>
+    <p class="sign">—— MCode</p>
+    <p class="date">2026.12.31</p>
+    <div class="reply">
+      <p class="ask">信读完了，你可以说一句：</p>
+      <div class="chips" role="group" aria-label="回信">
+        <button class="chip" aria-pressed="false">我收到了</button>
+        <button class="chip" aria-pressed="false">我不同意</button>
+        <button class="chip" aria-pressed="false">明年见</button>
+      </div>
+      <p class="reply-out" id="replyOut" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <p class="foot">写于 2026 年最后一页草稿纸</p>
+</main>
+
+<script>
+(function(){
+  'use strict';
+  var doc = document.documentElement;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- 封面：按住印章 ---------- */
+  var cover = document.getElementById('cover');
+  var seal = document.getElementById('seal');
+  var bar = document.getElementById('bar');
+  var C = 289, HOLD = 1100, raf = 0, t0 = 0, holding = false, opened = false;
+
+  function open(){
+    if(opened) return;
+    opened = true; holding = false; cancelAnimationFrame(raf);
+    bar.style.strokeDashoffset = 0;
+    cover.classList.add('open');
+    cover.setAttribute('aria-hidden','true');
+    document.body.classList.remove('locked');
+    window.scrollTo(0,0);
+    setTimeout(function(){ cover.hidden = true; }, reduce ? 0 : 1000);
+  }
+  function tick(now){
+    if(!holding) return;
+    var p = Math.min(1,(now - t0)/HOLD);
+    bar.style.strokeDashoffset = C*(1-p);
+    if(p >= 1){ open(); return; }
+    raf = requestAnimationFrame(tick);
+  }
+  if(cover && seal){
+    cover.hidden = false;
+    document.body.classList.add('locked');
+    var hint = document.querySelector('.seal-hint');
+    var hintText = hint ? hint.textContent : '';
+    var hintTimer = 0;
+    function startHold(){
+      if(opened || holding) return;
+      holding = true; t0 = performance.now();
+      cancelAnimationFrame(raf); raf = requestAnimationFrame(tick);
+    }
+    function endHold(){
+      if(!holding) return;
+      holding = false; cancelAnimationFrame(raf);
+      if(opened) return;
+      bar.style.strokeDashoffset = C;
+      if(hint && performance.now() - t0 < 380){
+        hint.textContent = '要按住不放，等红圈画满';
+        clearTimeout(hintTimer);
+        hintTimer = setTimeout(function(){ hint.textContent = hintText; }, 1900);
+      }
+    }
+    if(window.PointerEvent){
+      seal.addEventListener('pointerdown', function(e){
+        if(e.button) return;
+        if(e.preventDefault) e.preventDefault();
+        startHold();
+        if(seal.setPointerCapture) { try{ seal.setPointerCapture(e.pointerId); }catch(_){} }
+      });
+      ['pointerup','pointercancel','lostpointercapture'].forEach(function(ev){
+        seal.addEventListener(ev, endHold);
+      });
+      window.addEventListener('pointerup', endHold);
+      window.addEventListener('pointercancel', endHold);
+    } else {
+      seal.addEventListener('touchstart', function(e){ startHold(); if(e.preventDefault) e.preventDefault(); }, {passive:false});
+      seal.addEventListener('touchend', endHold);
+      seal.addEventListener('touchcancel', endHold);
+      seal.addEventListener('mousedown', function(e){ if(e.button) return; startHold(); });
+      window.addEventListener('mouseup', endHold);
+    }
+    seal.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); open(); }
+    });
+    seal.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+  }
+
+  /* ---------- 纸张入场 ---------- */
+  var sheets = [].slice.call(document.querySelectorAll('.desk .sheet'));
+  if('IntersectionObserver' in window && !reduce){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    },{rootMargin:'0px 0px -12% 0px',threshold:.08});
+    sheets.forEach(function(s){ io.observe(s); });
+  } else {
+    sheets.forEach(function(s){ s.classList.add('in'); });
+  }
+
+  /* ---------- 天色：越往后越亮 ---------- */
+  function sky(){
+    var max = doc.scrollHeight - window.innerHeight;
+    var p = max > 0 ? window.scrollY / max : 0;
+    var v = Math.max(0, Math.min(1,(p - .6)/.34));
+    doc.style.setProperty('--dawn', v.toFixed(3));
+  }
+  window.addEventListener('scroll', sky, {passive:true});
+  window.addEventListener('resize', sky);
+  sky();
+
+  /* ---------- 旁注 ---------- */
+  [].slice.call(document.querySelectorAll('.fn')).forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var note = document.getElementById(btn.getAttribute('aria-controls'));
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!open));
+      if(open){ note.hidden = true; note.classList.remove('show'); }
+      else { note.hidden = false; note.classList.add('show'); }
+    });
+  });
+
+  /* ---------- 纸条 ---------- */
+  [].slice.call(document.querySelectorAll('.slip')).forEach(function(slip){
+    slip.addEventListener('click', function(){
+      slip.setAttribute('aria-pressed', String(slip.getAttribute('aria-pressed') !== 'true'));
+    });
+  });
+
+  /* ---------- 红笔 ---------- */
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  function circle(mark){
+    var r = mark.getBoundingClientRect();
+    var px = 12, py = 8, w = r.width + px*2, h = r.height + py*2;
+    var cx = w/2, cy = h/2, rx = w/2 - 2, ry = h/2 - 2;
+    var svg = document.createElementNS(SVGNS,'svg');
+    svg.setAttribute('viewBox','0 0 '+w+' '+h);
+    svg.setAttribute('class','pen-circle');
+    svg.setAttribute('aria-hidden','true');
+    svg.style.width = w+'px'; svg.style.height = h+'px';
+    svg.style.left = (-px)+'px'; svg.style.top = (-py)+'px';
+    var path = document.createElementNS(SVGNS,'path');
+    path.setAttribute('d',
+      'M'+(cx-rx)+' '+(cy+3)+
+      'C'+(cx-rx)+' '+(cy-ry*1.3)+' '+(cx+rx*.92)+' '+(cy-ry*1.34)+' '+(cx+rx)+' '+(cy-1)+
+      'C'+(cx+rx*1.06)+' '+(cy+ry*1.3)+' '+(cx-rx*.86)+' '+(cy+ry*1.38)+' '+(cx-rx+4)+' '+(cy+5)+
+      'C'+(cx-rx-3)+' '+(cy-ry*.5)+' '+(cx-rx*.3)+' '+(cy-ry*1.06)+' '+(cx+rx*.22)+' '+(cy-ry*.96));
+    svg.appendChild(path);
+    mark.appendChild(svg);
+    var len = path.getTotalLength();
+    path.style.strokeDasharray = len;
+    path.style.strokeDashoffset = len;
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        path.style.transition = 'stroke-dashoffset .75s ease-out';
+        path.style.strokeDashoffset = 0;
+      });
+    });
+  }
+  [].slice.call(document.querySelectorAll('.mark')).forEach(function(mark){
+    mark.addEventListener('click', function(){
+      var note = document.getElementById(mark.getAttribute('aria-controls'));
+      var open = mark.getAttribute('aria-expanded') === 'true';
+      if(!mark.querySelector('svg')) circle(mark);
+      mark.setAttribute('aria-expanded', String(!open));
+      if(open){ note.hidden = true; note.classList.remove('show'); }
+      else { note.hidden = false; note.classList.add('show'); }
+    });
+  });
+
+  /* ---------- 海獭的石头 ---------- */
+  var stones = [
+    '一块石头：一道还没弄懂的题。',
+    '一块石头：一个还没做完的东西。',
+    '一块石头：一份还没归档的对话。',
+    '一块石头：一个还没睡的夜。'
+  ];
+  var stone = document.getElementById('stone'), stoneCap = document.getElementById('stoneCap'), si = -1;
+  if(stone){
+    stone.addEventListener('click', function(){
+      si = (si+1) % stones.length;
+      stoneCap.textContent = stones[si];
+      stoneCap.classList.remove('bump');
+      void stoneCap.offsetWidth;
+      stoneCap.classList.add('bump');
+    });
+  }
+
+  /* ---------- 没懂座 ---------- */
+  var days = [
+    ['12-07','“这个做的太差了”','那天，我知道了你的标准。'],
+    ['12-08','“我最喜欢你了”','你说完，就去睡了。走之前还问：八点五十九分之前，能不能交出第一稿。'],
+    ['12-14','“从头到尾，一个一个流程”','你要把每一句话、每一张图，都存下来。'],
+    ['12-21','“八十岁，零基础”','你告诉我你是谁。然后说：全部都要学会。'],
+    ['12-22','“你在说啥啊哥们”','你管我叫哥们。那一天，你说了 100 句话。'],
+    ['12-23','“这是我自己做的”','26 道对，4 道错。你说：再出一套。'],
+    ['12-28','“怎么让别人也打开”','你做的东西，是想给别人用的。'],
+    ['12-31','“一个一个技术点的来提问我”','答辩那天上午，你让我一个问题一个问题地考你。']
+  ];
+  var map = document.getElementById('map'), mapCount = document.getElementById('mapCount'), starCap = document.getElementById('starCap');
+  var stars = [].slice.call(document.querySelectorAll('.star')), lit = 0, finished = false;
+  function showDay(i){
+    var d = days[i];
+    starCap.textContent = '';
+    var a = document.createElement('span'); a.className = 'd'; a.textContent = d[0];
+    var b = document.createElement('span'); b.className = 'q'; b.textContent = d[1];
+    var c = document.createElement('span'); c.className = 't'; c.textContent = d[2];
+    starCap.appendChild(a); starCap.appendChild(b); starCap.appendChild(c);
+  }
+  var mapDone = document.getElementById('mapDone');
+  function finish(){
+    finished = true;
+    map.classList.add('done');
+    mapCount.textContent = '八颗星，都亮了';
+    setTimeout(function(){
+      mapDone.hidden = false;
+      mapDone.classList.add('show');
+    }, reduce ? 0 : 5200);
+  }
+  stars.forEach(function(st){
+    st.addEventListener('click', function(){
+      var i = +st.getAttribute('data-i');
+      if(!st.classList.contains('lit')){
+        st.classList.add('lit');
+        st.setAttribute('aria-label', days[i][0].replace('-',' 月 ').replace(/^12 月 (\d+)$/,'12 月 $1 日') + '，已点亮');
+        lit++;
+        mapCount.textContent = '已点亮 ' + lit + ' / 8';
+        if(lit === stars.length && !finished) finish();
+      }
+      showDay(i);
+    });
+  });
+
+  /* ---------- 回信 ---------- */
+  var replies = {
+    '我收到了':'那就这样。不用回信。你读到这里，这封信就送到了。',
+    '我不同意':'这就对了。你从来不肯收下一个没验证过的答案——包括我的。',
+    '明年见':'嗯。明年你要是又学到凌晨三点，记得叫上我。'
+  };
+  var chips = [].slice.call(document.querySelectorAll('.chip')), replyOut = document.getElementById('replyOut');
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed', String(c === chip)); });
+      replyOut.textContent = replies[chip.textContent.trim()] || '';
+      replyOut.classList.add('show');
+    });
+  });
+})();
+</script>
+</body>
